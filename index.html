@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFAQ SOLIDARITY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion sobre et institutionnelle : une association humanitaire qui inspire confiance
+   IDEA   le bordereau de don : chaque geste part de France avec une destination tracée
+   PICTURE un globe vert foncé, des routes dorées de l'Île-de-France vers la Palestine, le Liban et la RDC
+   COLOUR vert foncé dominant, ivoire en fond, doré en accent rare
+   TYPE   Literata pour les titres, Inter pour le texte
+   LAYOUT bandeau vert : titre et appel au don en haut à gauche, globe à droite ; téléphone : titre, globe, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f0,#0b1f17);--ink:light-dark(#13241c,#efe9da);--soft:light-dark(#4d5c54,#b9c2b8);--green:#0f3d2e;--green2:light-dark(#e7eee6,#12302a);--gold:light-dark(#9a7424,#d8b25a);--goldb:#d8b25a;--line:light-dark(#dcd5c3,#29443a);--card:light-dark(#ffffff,#10291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:21px;font-weight:500}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+.gold{background:var(--goldb);color:#14241b}
+.gold:hover{background:#e6c472}
+.ghost{border-color:#efe9da66;color:#f6f1e4}
+.ghost:hover{border-color:#efe9da}
+/* navigation */
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#f6f1e4;border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Literata,serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;opacity:.85;padding:8px 0}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:42px;font-size:15px}
+/* hero */
+.hero{background:var(--green);color:#f6f1e4}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#d9ddd0}
+.status{display:inline-block;margin-bottom:18px;padding:6px 12px;border:1px solid #d8b25a88;border-radius:999px;font-size:14px;color:#f1dfae}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.values{margin-top:26px;font-size:15px;color:#c9cfc2}
+.globe{width:100%;height:auto;display:block}
+.globe text{font:600 21px Inter,sans-serif;fill:#f6f1e4;paint-order:stroke;stroke:#0f3d2e;stroke-width:6px}
+.pulse{transform-box:fill-box;transform-origin:center;animation:p 2.6s ease-out infinite}
+@keyframes p{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.route{stroke-dasharray:6 8;animation:d 3s linear infinite}
+@keyframes d{to{stroke-dashoffset:-56}}
+@media(prefers-reduced-motion:reduce){.pulse,.route{animation:none}html{scroll-behavior:auto}}
+/* causes */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:36px}
+.causes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cause{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.cause .tag{font-size:14px;color:var(--gold);font-weight:600}
+.cause ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+.cause li{margin:4px 0}
+.cause .btn{margin-top:auto;align-self:flex-start;border-color:var(--line);color:var(--ink);min-height:44px;font-size:15px}
+.cause .btn:hover{border-color:var(--gold)}
+.aware{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.aware div{border-top:2px solid var(--gold);padding-top:14px}
+.aware b{display:block;font:500 19px Literata,serif;margin-bottom:6px}
+.aware p{color:var(--soft);font-size:15px}
+/* parcours du don */
+.path{background:var(--green2)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;counter-reset:s}
+.step{position:relative;padding:0 18px 0 0}
+.step .dot{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--goldb);display:grid;place-items:center;font:700 18px Literata,serif;position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:22px;left:46px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px)}
+.step h3{margin:16px 0 6px}
+.step p{color:var(--soft);font-size:15px}
+.means{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.means b{display:block}
+.means span{color:var(--soft);font-size:15px}
+/* don */
+.donate .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+form.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend,label.l{font-weight:600;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;white-space:nowrap}
+.chip input:checked+span{border-color:var(--green);background:var(--green);color:#f6f1e4}
+:root[data-theme=dark] .chip input:checked+span{border-color:var(--goldb)}
+.chip input:focus-visible+span{outline:3px solid var(--goldb);outline-offset:2px}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.total strong{font:700 clamp(30px,4vw,40px) Literata,serif;white-space:nowrap}
+.total small{color:var(--soft);font-size:14px}
+.notice{display:none;background:var(--green2);border-left:4px solid var(--gold);padding:16px 18px;border-radius:8px}
+.notice.on{display:block}
+.side{display:grid;gap:18px}
+.side h2{margin-bottom:6px}
+.promise{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.promise li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.promise svg{margin-top:3px}
+.promise b{display:block}
+.promise span{color:var(--soft);font-size:15px}
+.badge{border:1px dashed var(--gold);border-radius:14px;padding:18px 20px}
+.badge b{font-family:Literata,serif;font-size:18px}
+.badge p{color:var(--soft);font-size:15px;margin-top:6px}
+/* rejoindre */
+.join{background:var(--green);color:#f6f1e4}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.join .lead{color:#d9ddd0}
+.roles{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.roles li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding-bottom:12px;border-bottom:1px solid #ffffff22}
+.roles b{color:#f1dfae}
+.join form.panel{background:#0b2f23;border-color:#ffffff22;color:#f6f1e4}
+.join input,.join select,.join textarea{background:#0f3d2e;color:#f6f1e4;border-color:#ffffff33}
+.join .notice{background:#0f3d2e;color:#f6f1e4}
+.rule{font-size:14px;color:#c9cfc2}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:500 22px Literata,serif;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding:0 0 16px;max-width:68ch}
+/* pied */
+footer{background:#0a2219;color:#d9ddd0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer b{color:#f6f1e4;display:block;margin-bottom:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.legal{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid #ffffff1f;font-size:14px;color:#a9b3a6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.menu{display:none;min-height:44px;min-width:44px;background:none;border:1.5px solid #efe9da55;border-radius:10px;color:#f6f1e4;cursor:pointer;padding:0 12px;font:600 15px Inter,sans-serif}
+.menu:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+/* sur le terrain */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.news article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.news img,.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--green2)}
+.news .tx{padding:18px 20px 22px;display:grid;gap:8px}
+.news time,.gal figcaption small{font-size:14px;color:var(--gold);font-weight:600}
+.news p{color:var(--soft);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0}
+.gal img{border-radius:12px}
+.gal figcaption{font-size:15px;margin-top:8px;display:grid}
+.empty{margin-top:26px;border:1.5px dashed var(--line);border-radius:14px;padding:28px;color:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.sub{font:500 22px Literata,serif;margin-top:48px}
+@media(max-width:900px){.news{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.causes,.aware{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.step:nth-child(2)::after{display:none}.means{grid-template-columns:repeat(2,minmax(0,1fr))}.donate .wrap,.join .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.menu{display:inline-flex;align-items:center}.links{display:none;order:9;flex-basis:100%;flex-direction:column;gap:0;border-top:1px solid #ffffff22;padding-top:6px}.links.open{display:flex}.links a{padding:12px 0;font-size:17px}nav .btn.gold{order:2}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .globe{max-width:420px;margin:0 auto}.steps,.means,.row2{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.roles li{grid-template-columns:minmax(0,1fr);gap:2px}footer .wrap{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#accueil">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#d8b25a" stroke-width="2"/><ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#d8b25a" stroke-width="1.4"/><path d="M3 20h34" stroke="#d8b25a" stroke-width="1.4"/><path d="M9 27c4 4 18 4 22 0" fill="none" stroke="#f6f1e4" stroke-width="2.4" stroke-linecap="round"/></svg>
+      RIFAQ SOLIDARITY
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="links" id="navLinks">
+      <a href="#causes">Nos causes</a>
+      <a href="#parcours">Votre don</a>
+      <a href="#terrain">Sur le terrain</a>
+      <a href="#rejoindre">Nous rejoindre</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn gold" href="#don">Faire un don</a>
+  </div>
+</nav>
+
+<header class="hero band" id="accueil">
+  <div class="wrap">
+    <div>
+      <span class="status">Association loi 1901 en cours de création · Île-de-France</span>
+      <h1>Ensemble, chaque geste compte.</h1>
+      <p class="lead">RIFAQ SOLIDARITY rassemble citoyens, bénévoles et partenaires pour venir en aide aux populations les plus vulnérables, en Palestine, au Liban et en République démocratique du Congo. Chaque collecte a une destination précise, et chaque euro est suivi jusqu'à son utilisation.</p>
+      <div class="cta">
+        <a class="btn gold" href="#don">Faire un don</a>
+        <a class="btn ghost" href="#rejoindre">Devenir bénévole</a>
+      </div>
+      <p class="values">Solidarité · Humanité · Engagement</p>
+    </div>
+    <svg class="globe" viewBox="0 0 600 540" role="img" aria-label="Globe montrant des routes de solidarité depuis la France vers la Palestine, le Liban et la République démocratique du Congo">
+      <defs>
+        <radialGradient id="gl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2b6b52"/><stop offset="1" stop-color="#0a2a1f"/></radialGradient>
+        <clipPath id="cl"><circle cx="300" cy="270" r="218"/></clipPath>
+      </defs>
+      <ellipse cx="300" cy="510" rx="190" ry="16" fill="#0a2a1f" opacity=".6"/>
+      <circle cx="300" cy="270" r="218" fill="url(#gl)"/>
+      <g clip-path="url(#cl)" fill="none" stroke="#d8b25a" stroke-opacity=".22" stroke-width="1.2" id="grid"></g>
+      <g clip-path="url(#cl)" fill="#cfe0c9" fill-opacity=".16">
+        <path d="M232 92c30-14 66-10 86 6 14 12 8 30-10 36-22 8-30 24-52 26-28 2-44-20-40-40 2-12 6-22 16-28z"/>
+        <path d="M262 196c26-8 56-4 76 10 22 16 30 44 24 76-6 34-20 64-36 92-12 20-34 26-46 8-14-22-10-52-22-74-12-22-30-38-26-66 4-22 12-40 30-46z"/>
+        <path d="M352 150c28-6 60 4 84 22 24 18 36 46 26 66-10 18-38 10-58 2-20-8-40-20-52-38-10-16-12-48 0-52z"/>
+        <path d="M110 150c20-20 52-24 68-6 14 16 6 44-8 66-14 22-36 34-52 22-18-14-26-56-8-82z"/>
+      </g>
+      <circle cx="300" cy="270" r="218" fill="none" stroke="#f6f1e4" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M150 140a218 218 0 0 1 120-88" stroke="#f6f1e4" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#d8b25a" stroke-width="3" stroke-linecap="round">
+        <path class="route" d="M262 128Q330 120 372 186"/>
+        <path class="route" d="M262 128Q336 150 362 214"/>
+        <path class="route" d="M262 128Q220 260 314 352"/>
+      </g>
+      <circle cx="262" cy="128" r="9" fill="#f6f1e4"/>
+      <g fill="#d8b25a">
+        <circle class="pulse" cx="372" cy="186" r="9" opacity=".6"/><circle cx="372" cy="186" r="7"/>
+        <circle class="pulse" cx="362" cy="214" r="9" opacity=".6" style="animation-delay:.8s"/><circle cx="362" cy="214" r="7"/>
+        <circle class="pulse" cx="314" cy="352" r="9" opacity=".6" style="animation-delay:1.6s"/><circle cx="314" cy="352" r="7"/>
+      </g>
+      <text x="246" y="104" text-anchor="end">France</text>
+      <text x="388" y="180">Liban</text>
+      <text x="378" y="228">Palestine</text>
+      <text x="332" y="372">RD Congo</text>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="causes">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Trois causes, des besoins urgents</h2></div>
+      <p class="lead" style="margin:0">Des millions de personnes vivent aujourd'hui des crises humanitaires prolongées : déplacements forcés, pénuries alimentaires, accès aux soins interrompu. Comprendre ces situations est le premier pas pour agir utilement.</p>
+    </div>
+    <div class="causes">
+      <article class="cause">
+        <span class="tag">Moyen-Orient</span>
+        <h3>Palestine</h3>
+        <p>Des familles entières dépendent de l'aide extérieure pour se nourrir, se soigner et s'abriter.</p>
+        <ul><li>Aide alimentaire et colis d'urgence</li><li>Produits d'hygiène et de première nécessité</li><li>Soutien aux familles vulnérables</li></ul>
+        <a class="btn" href="#don" data-cause="Palestine">Soutenir cette cause</a>
+      </article>
+      <article class="cause">
+        <span class="tag">Afrique centrale</span>
+        <h3>République démocratique du Congo</h3>
+        <p>Les conflits dans l'est du pays poussent de nombreuses familles à fuir, souvent sans rien emporter.</p>
+        <ul><li>Accès aux produits essentiels</li><li>Aide aux familles déplacées</li><li>Soutien aux populations touchées par les crises</li></ul>
+        <a class="btn" href="#don" data-cause="République démocratique du Congo">Soutenir cette cause</a>
+      </article>
+      <article class="cause">
+        <span class="tag">Moyen-Orient</span>
+        <h3>Liban</h3>
+        <p>Crise économique, conflits et déplacements : de nombreux foyers n'arrivent plus à couvrir leurs besoins de base.</p>
+        <ul><li>Aide d'urgence</li><li>Soutien aux familles vulnérables</li><li>Accompagnement des personnes dans le besoin</li></ul>
+        <a class="btn" href="#don" data-cause="Liban">Soutenir cette cause</a>
+      </article>
+    </div>
+    <div class="aware">
+      <div><b>S'informer</b><p>Suivez les rapports des Nations unies (OCHA, UNICEF, PAM) pour connaître la situation réelle sur le terrain, au-delà des réseaux sociaux.</p></div>
+      <div><b>En parler</b><p>Partager une information vérifiée autour de soi, c'est déjà rompre l'indifférence et mobiliser d'autres personnes.</p></div>
+      <div><b>Agir</b><p>Un don, quelques heures de bénévolat ou un partage de notre campagne : chaque contribution renforce une chaîne de solidarité.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band path" id="parcours">
+  <div class="wrap">
+    <h2>Le chemin de votre don</h2>
+    <p class="lead">Nous voulons que chaque donateur puisse savoir où va son argent. Voici le parcours que suivra chaque euro collecté.</p>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h3>Vous donnez</h3><p>En ligne, par carte sur un terminal de paiement lors d'une collecte, ou à un événement solidaire.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Compte de l'association</h3><p>Tous les dons arrivent sur le compte bancaire de RIFAQ, jamais sur un compte personnel.</p></div>
+      <div class="step"><div class="dot">3</div><h3>Suivi par campagne</h3><p>Les fonds sont séparés par cause et contrôlés régulièrement par le trésorier.</p></div>
+      <div class="step"><div class="dot">4</div><h3>Action sur le terrain</h3><p>Transferts documentés vers des partenaires vérifiés, puis publication des résultats.</p></div>
+    </div>
+    <div class="means">
+      <div><b>Collectes physiques</b><span>Stands autorisés en centres commerciaux, événements et espaces publics.</span></div>
+      <div><b>Terminaux de paiement</b><span>Dons par carte bancaire, avec reçu de transaction.</span></div>
+      <div><b>Dons en ligne</b><span>Depuis ce site, ponctuels ou mensuels.</span></div>
+      <div><b>Événements solidaires</b><span>Campagnes de sensibilisation et soirées de collecte.</span></div>
+      <div><b>Partenariats</b><span>Entreprises, écoles, associations et ONG reconnues.</span></div>
+      <div><b>Bilans publics</b><span>Un rapport financier régulier, consultable par tous.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="terrain">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sur le terrain</h2>
+      <p class="lead" style="margin:0">Nos actions, nos collectes et les preuves de l'utilisation des dons, publiées au fur et à mesure.</p>
+    </div>
+    <div class="news" id="newsList"></div>
+    <h3 class="sub" id="galTitle" hidden>Galerie photos</h3>
+    <div class="gal" id="galList"></div>
+    <div class="empty" id="fieldEmpty">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 10l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+      <p>Les photos et les comptes rendus de nos premières actions apparaîtront ici dès la première collecte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band donate" id="don">
+  <div class="wrap">
+    <form class="panel" id="donForm" novalidate>
+      <h2>Faire un don</h2>
+      <fieldset>
+        <legend>Je soutiens</legend>
+        <select id="cause" aria-label="Cause soutenue">
+          <option>Là où le besoin est le plus urgent</option>
+          <option>Palestine</option>
+          <option>République démocratique du Congo</option>
+          <option>Liban</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Fréquence</legend>
+        <div class="chips" id="freq">
+          <label class="chip"><input type="radio" name="freq" value="une fois" checked><span>Une fois</span></label>
+          <label class="chip"><input type="radio" name="freq" value="chaque mois"><span>Chaque mois</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Montant</legend>
+        <div class="chips" id="amounts"></div>
+        <input type="number" id="other" min="1" step="1" inputmode="numeric" placeholder="Autre montant en euros" aria-label="Autre montant en euros">
+      </fieldset>
+      <div class="row2">
+        <div><label class="l" for="dname">Prénom et nom</label><input type="text" id="dname" autocomplete="name"></div>
+        <div><label class="l" for="dmail">E-mail</label><input type="email" id="dmail" autocomplete="email"></div>
+      </div>
+      <div class="total">
+        <div><small>Votre don</small><br><strong id="sum">30 €</strong></div>
+        <small id="sumtxt">une fois · Là où le besoin est le plus urgent</small>
+      </div>
+      <button class="btn gold" type="submit">Continuer vers le paiement sécurisé</button>
+      <div class="notice" id="donNotice" role="status"></div>
+    </form>
+    <aside class="side">
+      <h2>Nos engagements</h2>
+      <ul class="promise">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f3d2e"/><path d="M7 12.5l3.2 3L17 9" stroke="#d8b25a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b>Un compte unique</b><span>Tous les dons sont versés sur le compte bancaire de l'association.</span></div></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f3d2e"/><path d="M7 12.5l3.2 3L17 9" stroke="#d8b25a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b>Des frais transparents</b><span>La part consacrée au fonctionnement sera publiée dans chaque bilan.</span></div></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f3d2e"/><path d="M7 12.5l3.2 3L17 9" stroke="#d8b25a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b>Des partenaires vérifiés</b><span>Nous travaillons avec des organismes dont l'existence et la fiabilité sont contrôlées.</span></div></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f3d2e"/><path d="M7 12.5l3.2 3L17 9" stroke="#d8b25a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b>Des preuves publiées</b><span>Justificatifs de transfert et résultats de chaque campagne rendus publics.</span></div></li>
+      </ul>
+      <div class="badge">
+        <b>Reconnaître un collecteur RIFAQ</b>
+        <p>Nos collecteurs portent un badge nominatif et une tenue aux couleurs de l'association. Ils ne demandent jamais d'espèces à verser sur un compte personnel. En cas de doute, contactez-nous.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band join" id="rejoindre">
+  <div class="wrap">
+    <div>
+      <h2>Rejoignez l'équipe</h2>
+      <p class="lead">Nous constituons notre première équipe de 20 collecteurs en Île-de-France (75, 92, 93, 94). Étudiants, actifs ou retraités : votre énergie compte.</p>
+      <ul class="roles">
+        <li><b>Collecteur</b><span>Présenter les campagnes au public et sensibiliser lors des collectes.</span></li>
+        <li><b>Responsable terrain</b><span>Organiser les équipes et les emplacements de collecte.</span></li>
+        <li><b>Responsable formation</b><span>Préparer les nouveaux membres avant leur première sortie.</span></li>
+        <li><b>Recrutement</b><span>Accueillir les candidats et suivre leur intégration.</span></li>
+        <li><b>Communication</b><span>Réseaux sociaux, visuels et site internet.</span></li>
+      </ul>
+      <p class="rule" style="margin-top:20px">Les missions bénévoles ne donnent lieu à aucune commission sur les dons. Chaque membre reçoit une formation avant sa première collecte.</p>
+    </div>
+    <form class="panel" id="joinForm" name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="candidature">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <div class="row2">
+        <div><label class="l" for="jname">Prénom et nom</label><input type="text" id="jname" name="nom" autocomplete="name" required></div>
+        <div><label class="l" for="jcity">Ville</label><input type="text" id="jcity" name="ville" autocomplete="address-level2"></div>
+      </div>
+      <div class="row2">
+        <div><label class="l" for="jmail">E-mail</label><input type="email" id="jmail" name="email" autocomplete="email" required></div>
+        <div><label class="l" for="jtel">Téléphone</label><input type="tel" id="jtel" name="telephone" autocomplete="tel"></div>
+      </div>
+      <div class="row2">
+        <div><label class="l" for="jrole">Mission souhaitée</label><select id="jrole" name="mission"><option>Collecteur</option><option>Responsable terrain</option><option>Responsable formation</option><option>Recrutement</option><option>Communication</option></select></div>
+        <div><label class="l" for="jdispo">Disponibilités</label><select id="jdispo" name="disponibilites"><option>Week-ends</option><option>En semaine</option><option>Soirées</option><option>Flexible</option></select></div>
+      </div>
+      <div><label class="l" for="jmsg">Expérience ou motivation</label><textarea id="jmsg" name="motivation"></textarea></div>
+      <button class="btn gold" type="submit">Envoyer ma candidature</button>
+      <div class="notice" id="joinNotice" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band faq" id="questions">
+  <div class="wrap">
+    <div>
+      <h2>Questions fréquentes</h2>
+      <p class="lead">Vous ne trouvez pas votre réponse ? Écrivez-nous, nous répondons à chaque message.</p>
+    </div>
+    <div>
+      <details open><summary>Où va exactement mon don ?</summary><p>Vers la cause que vous avez choisie. Les fonds sont suivis séparément par campagne, transférés à des partenaires vérifiés, et chaque transfert est documenté puis publié dans nos bilans.</p></details>
+      <details><summary>Mon don ouvre-t-il droit à une réduction d'impôt ?</summary><p>Nous vérifions actuellement les conditions légales permettant à l'association de délivrer des reçus fiscaux. Tant que ce n'est pas confirmé, nous n'en délivrons pas et ne promettons aucune réduction d'impôt.</p></details>
+      <details><summary>RIFAQ SOLIDARITY est-elle une association officielle ?</summary><p>L'association est en cours de constitution sous le régime de la loi 1901. Son numéro RNA et sa publication au Journal officiel seront affichés sur ce site dès leur obtention.</p></details>
+      <details><summary>Puis-je arrêter un don mensuel ?</summary><p>Oui, à tout moment et sans justification, sur simple demande par e-mail.</p></details>
+      <details><summary>Comment savoir si un collecteur est bien de RIFAQ ?</summary><p>Il porte un badge nominatif et une tenue de l'association, et les dons par carte passent par un terminal au nom de RIFAQ SOLIDARITY. Aucun collecteur ne vous demandera de payer sur un compte personnel.</p></details>
+      <details><summary>Mon entreprise ou mon école peut-elle devenir partenaire ?</summary><p>Avec plaisir : emplacement de collecte, événement solidaire, mécénat ou relais auprès des étudiants. Contactez-nous pour en parler.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <b style="font:700 20px Literata,serif">RIFAQ SOLIDARITY</b>
+      <p>Association humanitaire basée en Île-de-France, en cours de création sous le régime de la loi 1901.</p>
+      <p style="margin-top:12px">Ensemble, chaque geste compte.</p>
+    </div>
+    <div>
+      <b>Contact</b>
+      <p id="cMail">contact@rifaq-solidarity.fr</p>
+      <p id="cTel" hidden></p>
+      <p>Île-de-France, France</p>
+      <p id="cSocial" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"></p>
+    </div>
+    <div>
+      <b>Liens</b>
+      <p><a href="#don">Faire un don</a></p>
+      <p><a href="#rejoindre">Devenir bénévole</a></p>
+      <p><a href="#questions">Questions fréquentes</a></p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 RIFAQ SOLIDARITY · N° RNA : <span id="cRna">en cours d'attribution</span></span>
+    <span>Solidarité · Humanité · Engagement</span>
+  </div>
+</footer>
+
+<script>
+{
+  const presets=[10,20,30,50,100];
+  let amount=30;
+  const box=document.getElementById('amounts');
+  box.innerHTML=presets.map(v=>`<label class="chip"><input type="radio" name="amt" value="${v}"${v===30?' checked':''}><span>${v} €</span></label>`).join('');
+  const other=document.getElementById('other');
+  const cause=document.getElementById('cause');
+  const sum=document.getElementById('sum');
+  const sumtxt=document.getElementById('sumtxt');
+  const freq=()=>document.querySelector('input[name=freq]:checked').value;
+  const render=()=>{
+    sum.textContent=(amount>0?amount:0)+' €'+(freq()==='chaque mois'?' / mois':'');
+    sumtxt.textContent=freq()+' · '+cause.value;
+  };
+  box.addEventListener('change',e=>{amount=+e.target.value;other.value='';render();});
+  other.addEventListener('input',()=>{const v=Math.round(+other.value);if(v>0){amount=v;box.querySelectorAll('input').forEach(i=>i.checked=false);}render();});
+  document.getElementById('freq').addEventListener('change',render);
+  cause.addEventListener('change',render);
+  document.querySelectorAll('[data-cause]').forEach(a=>a.addEventListener('click',()=>{cause.value=a.dataset.cause;render();}));
+  let donUrl='';
+  const dn=document.getElementById('donNotice');
+  document.getElementById('donForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    dn.className='notice on';
+    if(!(amount>0)){dn.textContent='Choisissez ou saisissez un montant pour continuer.';return;}
+    if(/^https:\/\//.test(donUrl)){dn.textContent='Redirection vers notre page de paiement sécurisée…';location.href=donUrl;return;}
+    dn.textContent='Merci ! Votre intention de don de '+sum.textContent+' pour « '+cause.value+' » est bien notée. Le paiement en ligne ouvrira dès que le compte bancaire de l’association et sa plateforme de paiement sécurisée seront actifs. Aucune somme n’a été prélevée.';
+  });
+  const jn=document.getElementById('joinNotice');
+  const jf=document.getElementById('joinForm');
+  jf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const n=document.getElementById('jname').value.trim(),m=document.getElementById('jmail').value.trim();
+    jn.className='notice on';
+    if(!n||!/.+@.+\..+/.test(m)){jn.textContent='Indiquez au moins votre nom et une adresse e-mail valide.';return;}
+    jn.textContent='Envoi en cours…';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(jf)).toString()});
+      if(!r.ok)throw 0;
+      jn.textContent='Merci '+n+' ! Votre candidature a bien été envoyée. L’équipe recrutement vous recontactera sous quelques jours.';
+      jf.reset();
+    }catch(_){jn.textContent='L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous par e-mail.';}
+  });
+  const mb=document.getElementById('menuBtn'),nl=document.getElementById('navLinks');
+  mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fermer':'Menu';});
+  nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';}});
+  const el=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;};
+  const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});};
+  const safeImg=u=>typeof u==='string'&&/^(\/|https:\/\/|images\/)/.test(u)?u:'';
+  const get=p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([get('content/actualites.json'),get('content/galerie.json'),get('content/reglages.json')]).then(([a,g,s])=>{
+    const arts=(a&&Array.isArray(a.articles)?a.articles:[]).slice().sort((x,y)=>new Date(y.date)-new Date(x.date));
+    const pics=(g&&Array.isArray(g.photos)?g.photos:[]).slice().sort((x,y)=>new Date(y.date)-new Date(x.date));
+    const nl2=document.getElementById('newsList'),gl=document.getElementById('galList');
+    arts.slice(0,6).forEach(it=>{
+      const ar=el('article');const src=safeImg(it.image);
+      if(src){const im=el('img');im.src=src;im.alt=String(it.titre||'');im.loading='lazy';ar.append(im);}
+      const tx=el('div','tx');tx.append(el('time',null,fmt(it.date)),el('h3',null,String(it.titre||'')),el('p',null,String(it.resume||'')));
+      ar.append(tx);nl2.append(ar);
+    });
+    pics.forEach(it=>{
+      const src=safeImg(it.image);if(!src)return;
+      const f=el('figure');const im=el('img');im.src=src;im.alt=String(it.legende||'Photo RIFAQ SOLIDARITY');im.loading='lazy';
+      const cap=el('figcaption');cap.append(el('small',null,[it.cause,fmt(it.date)].filter(Boolean).join(' · ')),el('span',null,String(it.legende||'')));
+      f.append(im,cap);gl.append(f);
+    });
+    if(gl.children.length)document.getElementById('galTitle').hidden=false;
+    if(nl2.children.length||gl.children.length)document.getElementById('fieldEmpty').hidden=true;
+    if(s){
+      if(s.email)document.getElementById('cMail').textContent=String(s.email);
+      if(s.telephone){const t=document.getElementById('cTel');t.textContent=String(s.telephone);t.hidden=false;}
+      if(s.rna)document.getElementById('cRna').textContent=String(s.rna);
+      if(s.lien_dons)donUrl=String(s.lien_dons);
+      const so=document.getElementById('cSocial');
+      [['Facebook',s.facebook],['Instagram',s.instagram],['TikTok',s.tiktok],['LinkedIn',s.linkedin]].forEach(([n,u])=>{if(typeof u==='string'&&/^https:\/\//.test(u)){const l=el('a',null,n);l.href=u;l.rel='noopener';so.append(l);}});
+    }
+  });
+  const g=document.getElementById('grid');
+  let s='';
+  for(let i=1;i<6;i++){const ry=218*Math.sin(i*Math.PI/12)*.32+8;s+=`<ellipse cx="300" cy="${270-218*Math.cos(i*Math.PI/6)}" rx="${218*Math.sin(i*Math.PI/6)}" ry="${ry}"/>`;}
+  for(let i=1;i<6;i++){s+=`<ellipse cx="300" cy="270" rx="${218*Math.abs(Math.cos(i*Math.PI/6))}" ry="218"/>`;}
+  g.innerHTML=s;
+  render();
+}
+</script>
+</body>
+</html>
